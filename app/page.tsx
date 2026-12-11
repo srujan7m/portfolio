@@ -16,7 +16,7 @@ export default function Home() {
     <>
       <SiteHeader />
       <main className="max-w-screen min-h-screen overflow-x-hidden px-2 pb-12">
-        <div className="mx-auto md:max-w-3xl">
+        <div className="mx-auto md:max-w-6xl">
           <div className="h-12" />
           <ProfileHeader />
           <Separator />

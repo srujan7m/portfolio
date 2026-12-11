@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 interface ExpandableProjectCardProps {
   project: Project;
   className?: string;
+  compact?: boolean;
 }
 
 const gradients = [
@@ -33,7 +34,7 @@ const formatDescription = (description: string) =>
     );
   });
 
-export function ExpandableProjectCard({ project, className }: ExpandableProjectCardProps) {
+export function ExpandableProjectCard({ project, className, compact = false }: ExpandableProjectCardProps) {
   const [expanded, setExpanded] = useState(false);
   const modalRef = useRef<HTMLDivElement | null>(null);
   const closeModal = useCallback(() => setExpanded(false), []);
@@ -61,31 +62,31 @@ export function ExpandableProjectCard({ project, className }: ExpandableProjectC
           className
         )}
       >
-        <div className="aspect-4/3 w-full overflow-hidden rounded-b-[2.5rem] bg-slate-900">
+        <div className={cn("w-full overflow-hidden rounded-b-[2.5rem] bg-slate-900", compact ? "aspect-[5/3]" : "aspect-4/3")}>
           <div className={cn("h-full w-full bg-linear-to-br", gradientClass)}>
-            <div className="flex h-full flex-col justify-between p-6 text-white">
+            <div className={cn("flex h-full flex-col justify-between text-white", compact ? "p-4" : "p-6")}>
               <div className="text-xs uppercase tracking-[0.35em] text-white/70">{project.period.start}</div>
               <div>
                 <p className="text-sm text-white/70">{project.myRole ?? "Builder"}</p>
-                <h3 className="text-2xl font-semibold">{project.title}</h3>
+                <h3 className={cn("font-semibold", compact ? "text-lg leading-tight" : "text-2xl")}>{project.title}</h3>
                 {project.status && <span className="mt-2 inline-flex rounded-full border border-white/30 bg-white/15 px-2 py-0.5 text-xs font-medium text-white">{project.status}</span>}
               </div>
             </div>
           </div>
         </div>
-        <div className="space-y-4 p-6">
-          <p className="text-sm text-muted-foreground line-clamp-3 whitespace-pre-line">
+        <div className={cn("space-y-3", compact ? "p-4" : "space-y-4 p-6")}>
+          <p className={cn("text-sm text-muted-foreground whitespace-pre-line", compact ? "line-clamp-2" : "line-clamp-3")}>
             {previewText}
           </p>
           <div className="flex flex-wrap gap-2">
-            {project.skills.slice(0, 4).map((skill) => (
+            {project.skills.slice(0, compact ? 3 : 4).map((skill) => (
               <span key={skill} className="rounded-full border border-border/70 px-3 py-1 text-xs text-muted-foreground">
                 {skill}
               </span>
             ))}
-            {project.skills.length > 4 ? (
+            {project.skills.length > (compact ? 3 : 4) ? (
               <span className="rounded-full border border-border/70 px-3 py-1 text-xs text-muted-foreground">
-                +{project.skills.length - 4} more
+                +{project.skills.length - (compact ? 3 : 4)} more
               </span>
             ) : null}
           </div>
@@ -127,6 +128,14 @@ export function ExpandableProjectCard({ project, className }: ExpandableProjectC
                   )}
                 </div>
                 <div className="space-y-3">{formatDescription(project.description)}</div>
+                {project.highlights && project.highlights.length > 0 && (
+                  <div>
+                    <h3 className="text-sm font-semibold text-foreground">Implementation details</h3>
+                    <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+                      {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                    </ul>
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-2">
                   {project.skills.map((skill) => (
                     <span

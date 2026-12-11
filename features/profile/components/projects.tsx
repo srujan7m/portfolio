@@ -17,10 +17,10 @@ export function Projects() {
       </PanelHeader>
       <PanelContent>
         <FadeInStagger staggerDelay={0.15} trigger="immediate">
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {FEATURED_PROJECTS.map((project) => (
               <FadeInStaggerItem key={project.id}>
-                <ExpandableProjectCard project={project} />
+                <ExpandableProjectCard project={project} compact />
               </FadeInStaggerItem>
             ))}
           </div>
