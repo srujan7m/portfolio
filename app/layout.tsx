@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
@@ -20,8 +20,9 @@ const fontMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_INFO.url),
   title: {
-    default: SITE_INFO.name,
+    default: "Srujan Mattur — Full-stack Developer | Next.js, AI Products",
     template: `%s | ${SITE_INFO.name}`,
   },
   description: SITE_INFO.description,
@@ -40,13 +41,18 @@ export const metadata: Metadata = {
     title: SITE_INFO.name,
     description: SITE_INFO.description,
     siteName: SITE_INFO.name,
+    images: [{ url: USER.ogImage, alt: "Srujan Mattur portfolio" }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_INFO.name,
     description: SITE_INFO.description,
+    images: [USER.ogImage],
   },
+  alternates: { canonical: SITE_INFO.url },
 };
+
+export const viewport: Viewport = { themeColor: META_THEME_COLORS.light };
 
 export default function RootLayout({
   children,

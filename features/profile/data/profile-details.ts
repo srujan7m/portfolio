@@ -1,0 +1,4 @@
+export const ACHIEVEMENTS = ["1st place, MedhaDrishti hackathon (Yugma TechFest 2.0) — Divya Drishti.", "Finalist (selected among 50 finalists), HacK'P 2026, Kerala Police Cyber Dome — ACPIA.", "Smart India Hackathon 2026 participant — ECDAT, PS 26164 (NTRO), ongoing.", "Hackathon wins with CampFlow, CitySense, and ZentraAi."];
+export const EDUCATION = ["BCA, Department of Computer Applications, KLE Technological University, Hubballi — CGPA 9.25; Batch 2027.", "PU, KLE's G H PU College, 2021–2023 — 73.67%.", "SSLC, JGSS English Medium School, 2021 — 96.32%."];
+export const SHOW_SCHOOL_PERCENTAGES = true;
+export const CERTIFICATIONS = ["Full Stack Development course — 100xDevs.", "Summer Analytics 2025 — Consulting & Analytics Club, IIT Guwahati: six weeks of Data Science and Machine Learning coursework; top 25 percentile."];

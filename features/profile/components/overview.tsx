@@ -1,4 +1,4 @@
-import { MapPinIcon, MailIcon, PhoneIcon, GlobeIcon } from "lucide-react";
+import { MapPinIcon, MailIcon, PhoneIcon } from "lucide-react";
 import { USER } from "@/features/profile/data/user";
 import { Panel, PanelContent, PanelHeader } from "./panel";
 
@@ -55,19 +55,6 @@ export function Overview() {
             </div>
           )}
 
-          {USER.website && (
-            <div className="group relative flex items-center gap-3 rounded-md px-3 py-2 text-muted-foreground transition-all duration-300 hover:text-foreground">
-              <div className="absolute inset-0 rounded-md bg-orange-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <GlobeIcon className="h-4 w-4 relative z-10 transition-all duration-300 group-hover:scale-110 group-hover:text-orange-500" />
-              <span className="font-medium relative z-10">{USER.website}</span>
-            </div>
-          )}
-
-          {USER.gender && (
-            <div className="text-muted-foreground font-medium px-3 py-2">
-              {USER.gender}
-            </div>
-          )}
         </div>
       </PanelContent>
     </Panel>

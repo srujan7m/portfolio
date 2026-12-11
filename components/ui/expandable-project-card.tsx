@@ -68,6 +68,7 @@ export function ExpandableProjectCard({ project, className }: ExpandableProjectC
               <div>
                 <p className="text-sm text-white/70">{project.myRole ?? "Builder"}</p>
                 <h3 className="text-2xl font-semibold">{project.title}</h3>
+                {project.status && <span className="mt-2 inline-flex rounded-full border border-white/30 bg-white/15 px-2 py-0.5 text-xs font-medium text-white">{project.status}</span>}
               </div>
             </div>
           </div>
@@ -120,6 +121,7 @@ export function ExpandableProjectCard({ project, className }: ExpandableProjectC
                     {project.period.end ? ` · ${project.period.end}` : " · Present"}
                   </p>
                   <h2 className="text-3xl font-semibold text-foreground">{project.title}</h2>
+                  {project.status && <span className="mt-2 inline-flex rounded-full border border-blue-500/40 bg-blue-500/10 px-2 py-0.5 text-xs font-medium text-blue-500">{project.status}</span>}
                   {project.myRole && (
                     <p className="text-sm font-medium text-emerald-400">{project.myRole}</p>
                   )}
@@ -142,7 +144,7 @@ export function ExpandableProjectCard({ project, className }: ExpandableProjectC
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-blue-500/40 bg-blue-500/10 px-4 py-2 text-sm font-medium text-blue-300 transition-colors hover:bg-blue-500/20"
                   >
-                    Visit project <ExternalLinkIcon className="h-4 w-4" />
+                    {project.linkLabel ?? "Visit project"} <ExternalLinkIcon className="h-4 w-4" />
                   </a>
                 )}
               </div>

@@ -1,169 +1,26 @@
-export type Project = {
-  id: string;
-  title: string;
-  period: {
-    start: string;
-    end?: string;
-  };
-  link?: string;
-  description: string;
-  skills: string[];
-  logo?: string;
-  isCollaborative?: boolean;
-  myRole?: string;
-};
+export type ProjectStatus = "Winner" | "Finalist" | "Ongoing" | "In development";
+export type Project = { id: string; title: string; period: { start: string; end?: string }; link?: string; linkLabel?: "GitHub" | "Live"; description: string; skills: string[]; isCollaborative?: boolean; myRole?: string; status?: ProjectStatus; featured?: boolean; hidden?: boolean };
 
 export const PROJECTS: Project[] = [
-  {
-    id: "classcode",
-    title: "ClassCode",
-    period: {
-      start: "09.2024",
-    },
-    link: "https://classcode-steel.vercel.app/",
-    description: `**Vision.** Discord + Slack + encrypted code sharing for dev classrooms.
-
-  **Features.** macOS-style code windows with syntax highlighting for 6+ languages, Discord-like folders, Cmd/K global search, manual/email-domain approvals, and real-time edits over WebSocket with diff-match-patch history.
-
-**Security.** Messages are compressed with zlib, encrypted via AES-256-GCM before hitting PostgreSQL, and permissions enforced via Clerk + Prisma policies.
-
-**Ownership.** Solo build—from product brief to deployment—covering the full Next.js stack, encryption layer, and polish.`,
-    skills: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Prisma",
-      "AES-256-GCM",
-      "WebSocket",
-      "Clerk",
-      "Tailwind CSS",
-    ],
-    myRole: "Solo build",
-  },
-  {
-    id: "campus-flow",
-    title: "Campus Flow",
-    period: {
-      start: "12.2024",
-    },
-    link: "https://github.com/srujan7m/Campus-Flow",
-    description: `**Problem.** College fests were drowning in manual registration, repeated FAQs, and zero real-time support.
-
-  **My build.** During an 8-hour hackathon I owned everything non-AI: the Next.js + Tailwind UI, Razorpay order + HMAC verification pipeline, Mapbox indoor maps with POI markers, Telegram webhook wiring, and Firebase dashboards.
-
-  **Impact.** Automated ~70% of attendee support, processed ₹500+ payments without fraud, and gave organizers live visibility into registrations and ticket escalations.`,
-    skills: [
-      "Next.js",
-      "TypeScript",
-      "Firebase",
-      "Razorpay",
-      "Mapbox GL JS",
-      "Telegram Bot API",
-    ],
-    isCollaborative: true,
-    myRole: "Frontend + Payments + Maps",
-  },
-  {
-    id: "citysense",
-    title: "CitySense",
-    period: {
-      start: "11.2024",
-    },
-    link: "https://github.com/srujan7m/CitySense",
-    description: `**Problem.** Citizens report potholes, power cuts, and waste issues in silos; no live feedback loop exists.
-
-  **My build.** Led the full Next.js 16 (App Router + Turbopack) frontend, multi-step report flow with map picker, Prisma/PostgreSQL schema, and custom WebSocket server powering WhatsApp digests. Teammates handled the predictive AI scoring.
-
-  **Impact.** Residents now track trust scores, live resolution timelines, and subscribe to hyperlocal updates—all backed by the data infrastructure I wired.`,
-    skills: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Prisma",
-      "PostgreSQL",
-      "WebSocket",
-      "Framer Motion",
-    ],
-    isCollaborative: true,
-    myRole: "Full Frontend + WebSocket",
-  },
-  {
-    id: "zentraai",
-    title: "ZentraAi",
-    period: {
-      start: "12.2024",
-    },
-    link: "https://github.com/srujan7m/ZentraAi",
-    description: `**Problem.** Learners need tailored study paths, not generic course dumps.
-
-  **My build.** Set up the Turborepo monorepo, Next.js web app, Tailwind/shadcn UI, Docker Compose developer workflow, and the bridge that talks to our FastAPI AI services. Teammates focused on fine-tuning the AI roadmap + interview logic.
-
-  **Impact.** Anyone can clone the repo, run \`pnpm docker\`, and immediately access the full platform locally with synchronized frontend/backends.`,
-    skills: [
-      "Next.js",
-      "TypeScript",
-      "Turborepo",
-      "Docker Compose",
-      "pnpm Workspaces",
-      "FastAPI Integration",
-    ],
-    isCollaborative: true,
-    myRole: "Frontend + DevOps",
-  },
-  {
-    id: "idea-evaluator",
-    title: "Startup Idea Evaluator",
-    period: {
-      start: "10.2024",
-    },
-    link: "https://idea-evaluator-henna.vercel.app",
-    description: `**Problem.** Early founders jump into code without validating if the opportunity is defensible.
-
-  **Solution.** Gemini/OpenAI/Ollama powered insights feed a scoring engine across Market, Moat, and Monetization. Users get radar charts, CSV exports, and "best evaluation" recaps.
-
-  **Result.** Helps founders compare pitches before writing a single line of product code.`,
-    skills: [
-      "Next.js",
-      "TypeScript",
-      "Express",
-      "MongoDB",
-      "Gemini AI",
-      "Chart.js",
-    ],
-  },
-  {
-    id: "droply",
-    title: "Droply",
-    period: {
-      start: "10.2024",
-    },
-    link: "https://github.com/srujan7m/droply",
-    description: `Built a brutalist, monochrome file vault with drag-drop uploads, instant fuzzy search, and share links. Accessibility-first design plus Clerk auth, ImageKit CDN handling, Drizzle ORM, and PostgreSQL for metadata.`,
-    skills: [
-      "Next.js",
-      "TypeScript",
-      "Clerk",
-      "ImageKit",
-      "PostgreSQL",
-      "Drizzle ORM",
-      "Tailwind CSS",
-    ],
-  },
-  {
-    id: "brainly",
-    title: "Brainly",
-    period: {
-      start: "10.2024",
-    },
-    link: "https://brainly-rho.vercel.app",
-    description: `Visual bookmarking for YouTube + X content with oEmbed previews, tag filters, and shareable boards. My daily knowledge hub to keep learning experiments organized.`,
-    skills: [
-      "React",
-      "TypeScript",
-      "Express",
-      "MongoDB",
-      "YouTube API",
-      "Tailwind CSS",
-    ],
-  },
+  { id: "ecdat", title: "ECDAT — Enterprise Cryptographic Discovery & Analysis Tool", period: { start: "2026" }, link: "https://github.com/srujan7m/ECDAT---KT-UnseenGeeks", linkLabel: "GitHub", status: "Ongoing", featured: true, myRole: "Team KT@UnseenGeeks", description: "**Problem.** Organisations need to inventory cryptographic artefacts and assess quantum risk before migrating to post-quantum cryptography.\n\n**My build.** Contributed to ECDAT, an ongoing Smart India Hackathon 2026 submission for NTRO (PS 26164): a CBOM-focused platform that scans code, binaries, libraries, and containers, then maps findings to quantum-risk assessment and migration recommendations.\n\n**Approach.** The submission pairs an enterprise web workbench with a developer IDE workflow, sharing a gateway API and CBOM format.", skills: ["FastAPI", "TypeScript", "Tree-sitter", "Qiskit", "Docker", "CycloneDX"] },
+  { id: "divya-drishti", title: "Divya Drishti — Pedestrian Detection", period: { start: "2026" }, link: "https://github.com/srujan7m/Divya-Drishti---Pedestrian-Detection", linkLabel: "GitHub", status: "Winner", featured: true, myRole: "Team Unseen Geeks", description: "**Problem.** Aerial imagery needs robust pedestrian detection even when one visual modality is limited.\n\n**My build.** Built with the team a three-stage RGB-thermal detection pipeline for the VTUAV aerial pedestrian dataset: dataset analysis, YOLO11x RGB and thermal baselines, then bidirectional cross-modal attention fusion.\n\n**Result.** 1st place at the MedhaDrishti hackathon (Yugma TechFest 2.0).", skills: ["Python", "YOLO11x", "Computer Vision", "Thermal Imaging", "Cross-Modal Attention"] },
+  { id: "golf-scoring", title: "Golf Scoring Platform", period: { start: "05.2026", end: "08.2026" }, featured: true, myRole: "Full-stack Intern · Golf AI", description: "**Problem.** Golf scoring and tee-time booking need reliable live experiences.\n\n**My build.** Worked on the scoring platform and live leaderboard with Redis caching, GCP, Pub/Sub, and WebSocket updates; also implemented an AI call assistant for tee-time booking using Bolna and Sarvam.\n\n**Architecture.** Documented microservices design and requirements, including 44 edge-case scenarios across idempotency, Kafka-style consistency, Redis caching, concurrency, and disaster recovery.", skills: ["Redis", "GCP", "Pub/Sub", "WebSockets", "Bolna", "Sarvam"] }, // TODO: add link if company work can be shared
+  { id: "campflow", title: "CampFlow", period: { start: "12.2024" }, link: "https://github.com/srujan7m/Campus-Flow", linkLabel: "GitHub", featured: true, isCollaborative: true, myRole: "Frontend + Payments + Maps", description: "**Problem.** College fests were drowning in manual registration, repeated FAQs, and zero real-time support.\n\n**My build.** During an 8-hour hackathon I owned everything non-AI: the Next.js + Tailwind UI, Razorpay order + HMAC verification pipeline, Mapbox indoor maps with POI markers, Telegram webhook wiring, and Firebase dashboards.\n\n**Impact.** Automated ~70% of attendee support, processed ₹500+ payments without fraud, and gave organizers live visibility into registrations and ticket escalations.", skills: ["Next.js", "TypeScript", "Firebase", "Razorpay", "Mapbox GL JS", "Telegram Bot API"] },
+  { id: "acpia", title: "ACPIA", period: { start: "2026" }, status: "Finalist", myRole: "Frontend", description: "**Problem.** Child-protection evidence investigations need an interface that makes complex analysis easier to work through.\n\n**My build.** Developed the frontend evidence-analysis interface for ACPIA, child-protection evidence investigation software built for Kerala Police.\n\n**Recognition.** Selected among 50 finalists at HacK'P 2026, Kerala Police Cyber Dome.", skills: ["Frontend Development", "Evidence Analysis", "UI/UX"] }, // TODO: add link if the repository can be shared
+  { id: "college-leaderboard", title: "College Leaderboard Platform", period: { start: "2026" }, status: "In development", myRole: "Full-stack Developer", description: "**Problem.** A campus-wide programme needs transparent weekly recognition across configurable technical domains.\n\n**My build.** Building a public leaderboard for ~2,000 students with Next.js, Supabase Auth + Postgres RLS, and Vercel. It supports domain mentors and a master admin, configurable individual or team scoring, and a team-formation flow.\n\n**Scope.** Public leaderboard and event showcase; login is only required to appear on the leaderboard or form a team.", skills: ["Next.js", "Supabase", "PostgreSQL", "RLS", "Vercel", "shadcn/ui"] }, // TODO: add repository or live URL
+  { id: "chessmind", title: "ChessMind AI", period: { start: "2026" }, link: "https://github.com/srujan7m/chessmind-ai", linkLabel: "GitHub", status: "In development", myRole: "Full-stack Developer", description: "**Problem.** Chess analysis tools should be compelling enough for regular use, not just a one-off review.\n\n**My build.** Building a chess game-analysis platform with a Lichess-style board, a chess.com/Lichess-inspired frontend redesign, and a FastAPI backend powered by Stockfish.\n\n**Focus.** A familiar, retention-oriented analysis experience in Next.js App Router, React, and Tailwind v4.", skills: ["Next.js", "React", "Tailwind CSS", "FastAPI", "Stockfish"] },
+  { id: "hubballi-transport", title: "Hubballi-Dharwad Public Transport Intelligence Platform", period: { start: "2026" }, status: "In development", myRole: "Full-stack Developer", description: "**Problem.** Local transit information is fragmented across routes, stops, fares, schedules, and transfer decisions.\n\n**My build.** Developing a MERN-based platform backed by a MongoDB seed database spanning 20 collections, including landmarks, stops, BRTS stations, routes, fares, schedules, transfer rules, walking connections, aliases, and tourist scenarios.", skills: ["MongoDB", "Express.js", "React", "Node.js", "MERN"] }, // TODO: add repository URL
+  { id: "citysense", title: "CitySense", period: { start: "11.2024" }, link: "https://github.com/srujan7m/CitySense", linkLabel: "GitHub", isCollaborative: true, myRole: "Full Frontend + WebSocket", description: "**Problem.** Citizens report potholes, power cuts, and waste issues in silos; no live feedback loop exists.\n\n**My build.** Led the full Next.js frontend, multi-step report flow with map picker, Prisma/PostgreSQL schema, and custom WebSocket server powering WhatsApp digests.\n\n**Impact.** Residents track trust scores, live resolution timelines, and hyperlocal updates backed by the data infrastructure I wired.", skills: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "WebSocket", "Framer Motion"] },
+  { id: "zentraai", title: "ZentraAi", period: { start: "12.2024" }, link: "https://github.com/srujan7m/ZentraAi", linkLabel: "GitHub", isCollaborative: true, myRole: "Frontend + DevOps", description: "**Problem.** Learners need tailored study paths, not generic course dumps.\n\n**My build.** Set up the Turborepo monorepo, Next.js web app, Tailwind/shadcn UI, Docker Compose workflow, and the bridge to FastAPI AI services.\n\n**Impact.** The platform can run locally with synchronized frontend and backend services.", skills: ["Next.js", "TypeScript", "Turborepo", "Docker Compose", "FastAPI Integration"] },
+  { id: "classcode", title: "ClassCode", period: { start: "09.2024" }, myRole: "Solo build", description: "**Vision.** Discord + Slack + encrypted code sharing for dev classrooms.\n\n**Features.** macOS-style code windows, Discord-like folders, global search, approvals, and real-time edits over WebSocket with diff-match-patch history.\n\n**Security.** Messages are compressed with zlib, encrypted via AES-256-GCM before PostgreSQL, and permissions are enforced via Clerk + Prisma policies.", skills: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "AES-256-GCM", "WebSocket", "Clerk"] }, // TODO: add repository or live URL
+  { id: "droply", title: "Droply", period: { start: "10.2024" }, link: "https://github.com/srujan7m/droply", linkLabel: "GitHub", description: "Built a brutalist, monochrome file vault with drag-drop uploads, instant fuzzy search, and share links. Accessibility-first design plus Clerk auth, ImageKit CDN handling, Drizzle ORM, and PostgreSQL for metadata.", skills: ["Next.js", "TypeScript", "Clerk", "ImageKit", "PostgreSQL", "Drizzle ORM"] },
+  { id: "brainly", title: "Brainly", period: { start: "10.2024" }, link: "https://github.com/srujan7m/brainly", linkLabel: "GitHub", description: "Visual bookmarking for YouTube + X content with oEmbed previews, tag filters, and shareable boards. My daily knowledge hub to keep learning experiments organized.", skills: ["React", "TypeScript", "Express", "MongoDB", "YouTube API", "Tailwind CSS"] },
+  { id: "vaultline", title: "Vaultline", period: { start: "2026" }, hidden: true, myRole: "Hackathon concept", description: "A confidentiality-first on-device AI concept for Chartered Accountants and law firms. It explores approval-gated actions, a runtime capability manifest, source-cited answers, official Gmail API access, and tap-to-speak voice—an entry, not a shipped product.", skills: ["On-device AI", "AI Agents", "Capability Manifests", "Gmail API"] },
 ];
+export const VISIBLE_PROJECTS = PROJECTS.filter((project) => !project.hidden);
+export const FEATURED_PROJECTS = VISIBLE_PROJECTS.filter((project) => project.featured);
+const projectDate = (project: Project) => {
+  const [first, second] = project.period.start.split(".");
+  return Number(second ? `${second}${first.padStart(2, "0")}` : `${first}00`);
+};
+export const ARCHIVE_PROJECTS = [...VISIBLE_PROJECTS].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || projectDate(b) - projectDate(a));

@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { FadeIn } from "@/components/fade-in";
-import { PROJECTS } from "@/features/profile/data/projects";
+import { ARCHIVE_PROJECTS } from "@/features/profile/data/projects";
 import { ExpandableProjectCard } from "@/components/ui/expandable-project-card";
 
 export default function ProjectsPage() {
@@ -21,7 +21,7 @@ export default function ProjectsPage() {
             </p>
           </div>
           <div className="mt-10 grid gap-8 md:grid-cols-2">
-            {PROJECTS.map((project, index) => (
+            {ARCHIVE_PROJECTS.map((project, index) => (
               <FadeIn key={project.id} delay={0.05 * index}>
                 <ExpandableProjectCard project={project} />
               </FadeIn>

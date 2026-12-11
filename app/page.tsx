@@ -7,6 +7,8 @@ import { About } from "@/features/profile/components/about";
 import { TechStack } from "@/features/profile/components/tech-stack";
 import { Projects } from "@/features/profile/components/projects";
 import { Experiences } from "@/features/profile/components/experiences";
+import { ProfileDetails } from "@/features/profile/components/profile-details";
+import { Contact } from "@/features/profile/components/contact";
 import { FadeIn } from "@/components/fade-in";
 
 export default function Home() {
@@ -37,6 +39,10 @@ export default function Home() {
           <FadeIn delay={0.35}>
             <Experiences />
           </FadeIn>
+          <Separator />
+          <FadeIn delay={0.4}><ProfileDetails /></FadeIn>
+          <Separator />
+          <FadeIn delay={0.45}><Contact /></FadeIn>
           <div className="h-12 border-x border-border" />
         </div>
       </main>

@@ -1,19 +1,17 @@
 import Link from "next/link";
-import { PROJECTS } from "@/features/profile/data/projects";
+import { FEATURED_PROJECTS, VISIBLE_PROJECTS } from "@/features/profile/data/projects";
 import { Panel, PanelContent, PanelHeader, PanelTitle } from "./panel";
 import { FadeInStagger, FadeInStaggerItem } from "@/components/fade-in";
 import { ExpandableProjectCard } from "@/components/ui/expandable-project-card";
 
 export function Projects() {
-  const FEATURED_PROJECTS = PROJECTS.slice(0, 2);
-
   return (
     <Panel id="projects">
       <PanelHeader>
         <PanelTitle>
           Projects
           <sup className="ml-1 select-none font-mono text-sm text-muted-foreground">
-            ({PROJECTS.length})
+            ({VISIBLE_PROJECTS.length})
           </sup>
         </PanelTitle>
       </PanelHeader>

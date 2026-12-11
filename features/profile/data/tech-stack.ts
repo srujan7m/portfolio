@@ -1,82 +1,12 @@
-export type TechItem = {
-  key: string;
-  title: string;
-  href: string;
-  categories: string[];
-  theme?: boolean;
-};
-
+export type TechItem = { key: string; title: string; href?: string; categories: string[] };
+const link = (key: string, title: string, category: string): TechItem => ({ key, title, categories: [category] });
 export const TECH_STACK: TechItem[] = [
-  {
-    key: "typescript",
-    title: "TypeScript",
-    href: "https://www.typescriptlang.org/",
-    categories: ["Language"],
-  },
-  {
-    key: "javascript",
-    title: "JavaScript",
-    href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-    categories: ["Language"],
-  },
-  {
-    key: "react",
-    title: "React",
-    href: "https://react.dev/",
-    categories: ["Framework", "Library"],
-  },
-  {
-    key: "nextjs",
-    title: "Next.js",
-    href: "https://nextjs.org/",
-    categories: ["Framework"],
-  },
-  {
-    key: "tailwindcss",
-    title: "Tailwind CSS",
-    href: "https://tailwindcss.com/",
-    categories: ["Styling"],
-  },
-  {
-    key: "nodejs",
-    title: "Node.js",
-    href: "https://nodejs.org/",
-    categories: ["Runtime"],
-  },
-  {
-    key: "mongodb",
-    title: "MongoDB",
-    href: "https://www.mongodb.com/",
-    categories: ["Database"],
-  },
-  {
-    key: "express",
-    title: "Express.js",
-    href: "https://expressjs.com/",
-    categories: ["Framework"],
-  },
-  {
-    key: "postgresql",
-    title: "PostgreSQL",
-    href: "https://www.postgresql.org/",
-    categories: ["Database"],
-  },
-  {
-    key: "prisma",
-    title: "Prisma",
-    href: "https://www.prisma.io/",
-    categories: ["ORM"],
-  },
-  {
-    key: "git",
-    title: "Git",
-    href: "https://git-scm.com/",
-    categories: ["Tool"],
-  },
-  {
-    key: "figma",
-    title: "Figma",
-    href: "https://www.figma.com/",
-    categories: ["Design"],
-  },
+  link("typescript", "TypeScript", "Languages"), link("javascript", "JavaScript", "Languages"), link("python", "Python", "Languages"),
+  link("react", "React", "Frontend"), link("nextjs", "Next.js", "Frontend"), link("tailwindcss", "Tailwind CSS", "Frontend"), link("shadcn", "shadcn/ui", "Frontend"),
+  link("nodejs", "Node.js", "Backend"), link("express", "Express.js", "Backend"), link("fastapi", "FastAPI", "Backend"),
+  link("postgresql", "PostgreSQL", "Databases & ORMs"), link("mongodb", "MongoDB", "Databases & ORMs"), link("redis", "Redis", "Databases & ORMs"), link("supabase", "Supabase", "Databases & ORMs"), link("neon", "Neon", "Databases & ORMs"), link("prisma", "Prisma", "Databases & ORMs"), link("drizzle", "Drizzle ORM", "Databases & ORMs"), link("firebase", "Firebase", "Databases & ORMs"),
+  link("docker", "Docker", "Cloud & DevOps"), link("docker", "Docker Compose", "Cloud & DevOps"), link("vercel", "Vercel", "Cloud & DevOps"), link("gcp", "GCP", "Cloud & DevOps"), link("pubsub", "Pub/Sub", "Cloud & DevOps"), link("turborepo", "Turborepo", "Cloud & DevOps"),
+  link("websocket", "WebSockets", "Real-time & Integrations"), link("mapbox", "Mapbox", "Real-time & Integrations"), link("razorpay", "Razorpay", "Real-time & Integrations"), link("clerk", "Clerk", "Real-time & Integrations"), link("zerodha", "Zerodha API", "Real-time & Integrations"),
+  link("gemini", "Gemini", "AI"), link("openai", "OpenAI", "AI"), link("ollama", "Ollama", "AI"), link("llm", "LLM integration", "AI"), link("rag", "RAG", "AI"), link("stockfish", "Stockfish", "AI"), link("bolna", "Bolna", "AI"), link("sarvam", "Sarvam", "AI"),
+  link("git", "Git", "Tools"), link("figma", "Figma", "Tools"), link("postman", "Postman", "Tools"), link("mcp", "MCP servers", "Tools"), link("codex", "Codex", "Tools"), link("claude", "Claude Code", "Tools"),
 ];
